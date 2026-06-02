@@ -14,11 +14,20 @@ class Assignment extends Model
         'user_id',
         'assigned_by',
         'progress',
+        'progress_percentage',
+        'status',
+        'submission_file',
+        'submission_note',
         'submitted_at',
+        'review_status',
+        'review_note',
+        'reviewed_by',
+        'reviewed_at',
     ];
 
     protected $casts = [
         'submitted_at' => 'datetime',
+        'reviewed_at'  => 'datetime',
     ];
 
     public function task()
@@ -34,5 +43,15 @@ class Assignment extends Model
     public function assignedBy()
     {
         return $this->belongsTo(User::class, 'assigned_by');
+    }
+
+    public function reviewedBy()
+    {
+        return $this->belongsTo(User::class, 'reviewed_by');
+    }
+
+    public function comments()
+    {
+        return $this->hasMany(TaskComment::class)->latest();
     }
 }

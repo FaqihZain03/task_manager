@@ -24,7 +24,8 @@ class TaskResource extends Resource
     protected static ?string $recordTitleAttribute = 'title';
     protected static ?string $navigationLabel = 'Kelola Task';
     protected static ?int $navigationSort = 1;
-
+    protected static bool $shouldRegisterNavigation = false;
+    
     public static function form(Schema $schema): Schema
     {
         return TaskForm::configure($schema);

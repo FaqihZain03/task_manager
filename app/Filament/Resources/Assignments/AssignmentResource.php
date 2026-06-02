@@ -55,42 +55,29 @@ class AssignmentResource extends Resource
         ];
     }
 
-    // Semua role bisa akses, tapi data yang tampil berbeda
+    // Hanya Admin & Manager
     public static function canAccess(): bool
     {
-        return auth()->check() && auth()->user()->hasAnyRole(['Admin', 'Manager', 'Employee']);
+        return auth()->check() && auth()->user()->hasAnyRole(['Admin', 'Manager']);
     }
 
-    // Hanya Admin & Manager yang bisa assign task
     public static function canCreate(): bool
     {
         return auth()->user()->hasAnyRole(['Admin', 'Manager']);
     }
 
-    // Employee hanya bisa edit progress miliknya sendiri
     public static function canEdit($record): bool
     {
-        if (auth()->user()->hasRole('Employee')) {
-            return $record->user_id === auth()->id();
-        }
         return auth()->user()->hasAnyRole(['Admin', 'Manager']);
     }
 
-    // Hanya Admin yang bisa hapus assignment
     public static function canDelete($record): bool
     {
         return auth()->user()->hasRole('Admin');
     }
 
-    // Filter data: Employee hanya lihat assignment miliknya
     public static function getEloquentQuery(): Builder
     {
-        $query = parent::getEloquentQuery();
-
-        if (auth()->check() && auth()->user()->hasRole('Employee')) {
-            return $query->where('user_id', auth()->id());
-        }
-
-        return $query;
+        return parent::getEloquentQuery();
     }
 }
